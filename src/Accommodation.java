@@ -3,19 +3,6 @@ public class Accommodation extends Hospitality {
     private final String tableName = TableName.ACCOMMODATION.getTableName();
 
     @Override
-    public String getPriceDisplay() {
-        return "From $" + price;
-    }
-
-    public int getPrice() {
-        return price;
-    }
-
-    public void setPrice(int price) {
-        this.price = price;
-    }
-
-    @Override
     public String getTableName() {
         return tableName;
     }
@@ -34,5 +21,19 @@ public class Accommodation extends Hospitality {
         System.out.println(Utility.wrap(getDescription()));
         System.out.println("Price: From $" + price + " per night");
         System.out.println("⭐ Rating: " + getRating());
+    }
+
+    @Override
+    public String getPriceDisplay() {
+        return "From $" + price;
+    }
+
+
+    public int getPrice() {
+        return price;
+    }
+
+    public void setPrice(int price) {
+        this.price = price;
     }
 }

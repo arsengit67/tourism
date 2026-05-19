@@ -2,14 +2,6 @@ public class Attraction extends Place {
     private int ticketPrice;
     private final String tableName = TableName.ATTRACTION.getTableName();
 
-    public int getTicketPrice() {
-        return ticketPrice;
-    }
-
-    public void setTicketPrice(int ticketPrice) {
-        this.ticketPrice = ticketPrice;
-    }
-
     @Override
     public String toString() {
         return "💎 " + getName() +
@@ -27,5 +19,13 @@ public class Attraction extends Place {
     @Override
     public String getTableName() {
         return tableName;
+    }
+
+    public int getTicketPrice() {
+        return ticketPrice;
+    }
+
+    public void setTicketPrice(int ticketPrice) {
+        this.ticketPrice = ticketPrice;
     }
 }

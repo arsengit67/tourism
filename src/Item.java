@@ -28,7 +28,6 @@ public abstract class Item implements DisplayableInList{
 
 
     // Methods that have their own implementation in child concrete classes
-//    public abstract void showSelectedItemMenu(CurrentUser currentUser, Scanner sc);
     public abstract void display();
 
     public void displayInList(int index){

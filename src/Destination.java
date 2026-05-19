@@ -10,59 +10,6 @@ public class Destination extends Item implements Updatable{
     private List<Accommodation> accommodationList = new ArrayList<>();
     private final String tableName = TableName.DESTINATION.getTableName();
 
-//    @Override
-//    public void showSelectedItemMenu(CurrentUser currentUser, Scanner sc) {
-//        boolean isRunning = true;
-//        while (isRunning) {
-//            System.out.println(this);
-//            if (isFavorite(currentUser, this))
-//                System.out.println("❤ In favorites");
-//            System.out.println("1 - Attractions 💎");
-//            System.out.println("2 - Accommodations 🏨");
-//            System.out.println("3 - Restaurants 🍽️");
-//            if (isFavorite(currentUser, this)) {
-//                System.out.println("4 - Remove from favorites 🚮");
-//            } else {
-//                System.out.println("4 - Add to favorites ➕");
-//            }
-//            System.out.println("0 - Back ◀️");
-//
-//            String input = sc.nextLine();
-//            System.out.println();
-//            List<? extends Place> placeList = null;
-//            switch (input) {
-//                case "1":
-//                    placeList = ItemListGetter.loadAttractionList(this);
-//                    break;
-//                case "2":
-//                    placeList = ItemListGetter.getAccommodationList(this);
-//                    break;
-//                case "3":
-//                    placeList = ItemListGetter.getRestaurantList(this);
-//                    break;
-//                case "4":
-//                    if (currentUser.getRole() != Role.GUEST) {
-//                        if (isFavorite(currentUser, this)) {
-//                            Main.removeFromFavorites(this, currentUser);
-//                        } else {
-//                            Main.addToFavorites(this, currentUser);
-//                        }
-//                    } else {
-//                        System.out.println("Log in to perform this action 👤");
-//                        Main.loginRegister(currentUser, sc);
-//                    }
-//                    continue;
-//                case "0":
-//                    isRunning = false;
-//                    continue;
-//                default:
-//                    System.out.println("Invalid input ❌");
-//                    continue;
-//            }
-//            Main.showItemListMenu(placeList, currentUser, sc);
-//        }
-//    }
-
     // Methods that load lists of items
     public List<Attraction> loadAttractionList(){
         attractionList.clear();
@@ -93,14 +40,6 @@ public class Destination extends Item implements Updatable{
 
         String getAccommodation = "SELECT id, name, description, price, destination_id, rating " +
                 "FROM accommodations WHERE destination_id = ?";
-//        String getAccommodation = "SELECT a.id, a.name, a.description, a.price, a.destination_id," +
-//                "   COALESCE(AVG(rt.value), 0) AS avg_rating " +
-//                "FROM accommodations a " +
-//                "LEFT JOIN ratings rt " +
-//                "   ON rt.item_id = a.id " +
-//                "   AND rt.item_table = 'accommodations' " +
-//                "WHERE a.destination_id = ? " +
-//                "GROUP BY a.id, a.name, a.description, a.price, a.destination_id";
         try (Connection con = DriverManager.getConnection(Main.url)) {
             PreparedStatement pst = con.prepareStatement(getAccommodation);
             pst.setInt(1, getId());
@@ -126,14 +65,6 @@ public class Destination extends Item implements Updatable{
 
         String getRestaurant = "SELECT id, name, description, price_level, destination_id, rating " +
                 "FROM restaurants WHERE destination_id = ?";
-//        String getRestaurant = "SELECT r.id, r.name, r.price_level, r.description, r.destination_id," +
-//                "COALESCE(AVG(rt.value), 0) AS avg_rating " +
-//                "FROM restaurants r " +
-//                "LEFT JOIN ratings rt " +
-//                "   ON rt.item_id = r.id " +
-//                "   AND rt.item_table = 'restaurants' " +
-//                "WHERE r.destination_id = ? " +
-//                "GROUP BY r.id, r.name, r.price_level, r.description, r.destination_id";
         try (Connection con = DriverManager.getConnection(Main.url)) {
             PreparedStatement pst = con.prepareStatement(getRestaurant);
             pst.setInt(1, getId());
@@ -248,49 +179,22 @@ public class Destination extends Item implements Updatable{
     }
 
 
-    // Methods that delete items
-//    @Override
-//    public void deleteItem(Scanner sc, List<Item> itemList) {
-//        int choice;
-//        String input;
-//        while (true) {
-//            System.out.println("What item would you like to delete? ");
-//            input = sc.nextLine();
-//            try {
-//                choice = Integer.parseInt(input);
-//            } catch (NumberFormatException e) {
-//                System.out.println("Invalid input ❌");
-//                continue;
-//            }
-//            if (choice < 1 || choice > itemList.size()) {
-//                System.out.println("Invalid option ❌");
-//                continue;
-//            }
-//            break;
-//        }
-//        Item selectedItem = itemList.get(choice - 1);
-//
-//        String delete = "DELETE FROM " + selectedItem.getTableName() + " WHERE id = ?";
-//        try (Connection con = DriverManager.getConnection(Main.url);
-//             PreparedStatement pst = con.prepareStatement(delete)) {
-//            pst.setInt(1, selectedItem.getId());
-//            pst.executeUpdate();
-//        } catch (SQLException e) {
-//            System.out.println(e.getMessage());
-//        }
-//
-//        String deleteFromFavorites = "DELETE FROM favorites WHERE item_id = ? AND table_name = ?";
-//        try (Connection con = DriverManager.getConnection(Main.url);
-//             PreparedStatement pst = con.prepareStatement(deleteFromFavorites)) {
-//            pst.setInt(1, selectedItem.getId());
-//            pst.setString(2, selectedItem.getTableName());
-//            pst.executeUpdate();
-//        } catch (SQLException e) {
-//            System.out.println(e.getMessage());
-//        }
-//
-//        itemList.remove(choice - 1);
-//    }
+    @Override
+    public String toString() {
+        return "📍 " + getName() + "\n🌏 " + country + "\n" + Utility.wrap(getDescription());
+    }
+
+    @Override
+    public void display(){
+        System.out.println("📍 " + getName());
+        System.out.println("🌏 " + country);
+        System.out.println(Utility.wrap(getDescription()));
+    }
+
+    @Override
+    public String getTableName() {
+        return tableName;
+    }
 
 
     public String getCountry() {
@@ -323,22 +227,5 @@ public class Destination extends Item implements Updatable{
 
     public void setAccommodationList(List<Accommodation> accommodationList) {
         this.accommodationList = accommodationList;
-    }
-
-    @Override
-    public String toString() {
-        return "📍 " + getName() + "\n🌏 " + country + "\n" + Utility.wrap(getDescription());
-    }
-
-    @Override
-    public void display(){
-        System.out.println("📍 " + getName());
-        System.out.println("🌏 " + country);
-        System.out.println(Utility.wrap(getDescription()));
-    }
-
-    @Override
-    public String getTableName() {
-        return tableName;
     }
 }
